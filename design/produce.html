@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>果蔬伙伴图鉴 · 番茄伙伴</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:30px clamp(14px,4vw,56px);max-width:1440px;background:#fffbf3;color:#392835;font:15px "Microsoft YaHei UI",sans-serif}
+header,.row,.tabs,.widget,.bubble{display:flex;align-items:center}
+header,.row{justify-content:space-between;gap:10px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:28px}h2{font-size:19px}small,p{color:#795f54;font-size:14px}
+main{display:grid;grid-template-columns:1fr minmax(400px,38%);gap:32px;margin-top:26px}
+.group{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:13px 0 25px}
+button{border:none;color:inherit;cursor:pointer;font:inherit;background:none;padding:0}
+button:focus-visible{outline:3px solid #2460ac;outline-offset:3px}
+.group button{font-weight:bold;background:var(--bg);border-radius:16px;padding:8px 0 15px;min-width:0}
+.group button:hover{box-shadow:inset 0 0 0 2px #39283566}
+.group button[aria-pressed=true]{box-shadow:inset 0 0 0 3px #392835}
+canvas{display:block;image-rendering:pixelated}
+.group canvas{width:100%;max-width:134px;margin:0 auto 5px}
+.tabs{gap:5px;flex-wrap:wrap}
+.tabs button{font-size:14px;border-radius:10px;padding:8px 12px;background:#f3eadf}
+.tabs [aria-pressed=true]{background:#392835;color:white}
+#states{margin:14px 0 22px}
+#states button{flex:1;min-width:74px;display:grid;justify-items:center;gap:6px;padding:9px 4px}
+aside{background:white;border:1px solid #e9dece;border-radius:22px;overflow:hidden;align-self:start}
+#sky{background-color:var(--bg);background-image:radial-gradient(#39283518 1px,transparent 1px);background-size:17px 17px;display:grid;place-items:center;min-height:350px;overflow:hidden}
+.widget{flex-direction:column;gap:9px;transform:scale(var(--scale,2))}
+.bubble{background:#fff9e9;box-shadow:inset 0 -3px #eddaba;border:2px solid #402633;border-radius:17px;width:132px;height:52px;justify-content:center;gap:12px;position:relative}
+.bubble:after{position:absolute;content:"";width:11px;height:11px;transform:rotate(45deg);background:#fff9e9;bottom:-7px;border:solid #402633;border-width:0 2px 2px 0}
+#face{width:112px}
+#clock{font:bold 23px/22px Consolas,monospace;letter-spacing:-1px;display:block}
+#label{display:block;font-size:11px;color:#8c392e;font-weight:bold;margin-bottom:2px}
+#toggle{border-radius:50%;width:31px;height:31px;color:white;background:#e74732;display:grid;place-items:center}
+#toggle:before{content:"";border:8px solid transparent;border-left:12px solid currentColor;border-right:none;margin-left:3px}
+#toggle.running:before{border:solid currentColor;border-width:0 4px;width:4px;height:14px;margin:0}
+.capsule .bubble{width:191px;height:62px;border-radius:36px;padding-left:53px}
+.capsule #face{position:absolute;width:56px;left:7px;top:7px}
+.capsule .bubble:after,.mini .bubble:after,.mini #face,.mini #label{display:none}
+.mini .bubble{width:105px;height:36px;flex-direction:row-reverse;gap:3px;border-radius:30px;background:#302635;color:white;box-shadow:none}
+.mini #toggle{background:transparent!important;color:#ff947e;width:22px}
+.mini #clock{font-size:21px}
+.controls{padding:20px;display:grid;gap:14px}
+@media(max-width:1130px){.group{grid-template-columns:repeat(3,1fr)}aside{position:sticky;top:10px}}
+@media(max-width:850px){main{display:flex;flex-direction:column-reverse;gap:22px}aside{position:static}#sky{min-height:258px}.controls{padding:14px}.tabs button{padding:7px 9px}}
+</style>
+<header><h1>果蔬伙伴图鉴</h1><small>番茄伙伴　/　角色设计预览</small></header>
+<main>
+<section>
+<h2>蔬菜组</h2><div class="group" id="veg"></div>
+<h2>水果组</h2><div class="group" id="fruit"></div>
+<h2>动作与表情</h2><div class="tabs" id="states"></div>
+<p>选择角色和状态查看动作。点击伙伴打招呼，时间仅作演示。</p>
+</section>
+<aside>
+<div id="sky"><div class="widget">
+<div class="bubble"><button id="time"><span id="label"></span><span id="clock"></span></button><button id="toggle" aria-label="切换专注或暂停"></button></div>
+<button id="hello" aria-label="打招呼"><canvas id="face" width="56" height="48"></canvas></button>
+</div></div>
+<div class="controls">
+<div class="row"><h2 id="title"></h2><p id="detail"></p></div>
+<div class="tabs" id="modes"></div>
+<div class="row"><div class="tabs" id="sizes"></div><small id="note"></small></div>
+</div>
+</aside>
+</main>
+<script src="sprite.js"></script>
+<script src="produce.js"></script>
+<script>
+const $=s=>document.querySelector(s)
+let id=2,state=0,mode=0,size=2,loop
+const labels=['准备专注','专注中','已暂停','短休息','长休息','已完成']
+function paint(canvas,k,m,f=0){
+ canvas.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(produceFrame(k,m,f)),56,48),0,0)
+}
+function animate(hello=false){
+ clearTimeout(loop)
+ const seq=hello?[2,3,5,5,0]:state===5?[2,3,4,3,0]:[2,0]
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){paint($('#face'),id,state);return}
+ function next(){
+  paint($('#face'),id,state,seq.shift())
+  if(seq.length)loop=setTimeout(next,100)
+  else if(state<3)loop=setTimeout(()=>{seq.push(1,0);next()},4800)
+ }
+ next()
+}
+function buttons(root,names,choose,offset=0,canvas=false){
+ names.forEach((name,i)=>{
+  const b=document.createElement('button')
+  b.textContent=name
+  if(canvas){
+   const c=document.createElement('canvas')
+   c.width=56;c.height=48;b.prepend(c)
+   if(root!=='#states'){b.style.setProperty('--bg',produce[i+offset].tint);paint(c,i+offset,0)}
+  }
+  b.onclick=()=>{choose(i+offset);update()}
+  $(root).append(b)
+ })
+}
+const select=i=>id=i
+buttons('#veg',produce.slice(0,6).map(p=>p.name),select,0,true)
+buttons('#fruit',produce.slice(6).map(p=>p.name),select,6,true)
+buttons('#states',labels,i=>state=i,0,true)
+buttons('#modes',['伙伴模式','胶囊模式','极简模式'],i=>mode=i)
+buttons('#sizes',['原尺寸','1.5 倍','2 倍'],i=>size=i)
+function fit(){
+ const factor=Math.min([1,1.5,2][size],($('#sky').clientWidth-12)/[132,191,105][mode],($('#sky').clientHeight-12)/[157,62,36][mode])
+ $('.widget').style.setProperty('--scale',factor)
+ $('#note').textContent=mode===2?'极简模式隐藏角色':Math.round(factor*100)+'% 预览'
+}
+function update(){
+ const p=produce[id]
+ $('#sky').style.setProperty('--bg',p.tint)
+ $('#title').textContent=p.name
+ $('#detail').textContent=p.detail
+ $('.widget').className='widget '+['pet','capsule','mini'][mode]
+ $('#clock').textContent=['25:00','18:42','18:42','05:00','15:00','00:00'][state]
+ $('#label').textContent=labels[state]
+ $('#toggle').classList.toggle('running',[1,3,4].includes(state))
+ $('#toggle').style.background=[3,4].includes(state)?'#207854':'#e74732'
+ for(const [s,k] of [['.group',id],['#states',state],['#modes',mode],['#sizes',size]]){
+  document.querySelectorAll(s+' button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)))
+ }
+ document.querySelectorAll('#states canvas').forEach((c,i)=>paint(c,id,i))
+ fit();animate()
+}
+$('#hello').onclick=()=>animate(true)
+$('#toggle').onclick=$('#time').onclick=()=>{state=[1,3,4].includes(state)?2:1;update()}
+addEventListener('resize',fit)
+update()
+</script>
+</html>

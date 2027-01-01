@@ -1,0 +1,87 @@
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+body {
+  font:
+    13px "Microsoft YaHei UI",
+    sans-serif;
+  color: #382926;
+}
+main {
+  position: absolute;
+  top: 17px;
+  left: 12px;
+  width: 222px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  padding: 0 9px 0 12px;
+  background: #fffaf1;
+  border-radius: 33px;
+  box-shadow: inset 0 0 0 1px #58302326;
+}
+.grip {
+  cursor: grab;
+  display: flex;
+  margin-right: 8px;
+}
+.grip img {
+  pointer-events: none;
+}
+section {
+  width: 78px;
+  display: grid;
+  gap: 2px;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: #86655a;
+}
+strong {
+  font:
+    bold 23px/1 Consolas,
+    monospace;
+  letter-spacing: -0.65px;
+}
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+}
+button:hover {
+  background: #f1e7da;
+}
+.play {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: #eb4835;
+  color: white;
+  border-radius: 50%;
+}
+.play:hover {
+  background: #d63726;
+}
+.more {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-weight: bold;
+  color: #826d61;
+}
+.menu {
+  width: 114px;
+  display: flex;
+  justify-content: space-between;
+}
+.menu button {
+  border-radius: 8px;
+  font-size: 12px;
+  padding: 9px 3px;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 24 24" shapeRendering="crispEdges" aria-label="小番茄">
+ <path fill="#412b28" d="M5 6h14v1h2v2h2v10h-2v2h-3v1H6v-1H3v-2H1V9h2V7h2z"/>
+ <path fill="#d53b32" d="M5 7h14v1h2v2h1v8h-2v2h-3v1H7v-1H4v-2H2v-8h1V8h2z"/>
+ <path fill="#ff6247" d="M6 7h12v1h2v2h1v7h-2v2H5v-1H3v-2H2v-6h1V8h3z"/>
+ <path fill="#412b28" d="M4 3h4v1h3V1h4v3h5v2h-2v1h-2v2h-3v2h-3V9H6V7H4z"/>
+ <path fill="#77af4b" d="M5 4h3v1h4V2h2v3h5v1h-4v2h-3v2h-1V7H7V6H5z"/>
+ <path fill="#ffb091" d="M4 10h2v2H4zm0 6h3v1H4zm13 0h3v1h-3z"/>
+ <path fill="#412b28" d="M7 12h2v4H7zm8 0h2v4h-2zm-5 4h1v1h2v-1h1v2h-4z"/>
+ </svg>

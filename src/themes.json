@@ -1,0 +1,14 @@
+[
+ {"name":"番茄","ink":"#482c32","paper":"#fff9e9","soft":"#ffdfcd","accent":"#d94230","label":"#913527","light":"#ff947e"},
+ {"name":"胡萝卜","ink":"#56311f","paper":"#fff5e4","soft":"#ffdbaf","accent":"#cb5919","label":"#954212","light":"#ffac64"},
+ {"name":"西兰花","ink":"#214533","paper":"#f3fbea","soft":"#d2edbd","accent":"#328148","label":"#2e693b","light":"#a7e979"},
+ {"name":"南瓜","ink":"#53321c","paper":"#fff5d8","soft":"#ffdda0","accent":"#b95211","label":"#8f4512","light":"#ffbd55"},
+ {"name":"茄子","ink":"#422c58","paper":"#faf3ff","soft":"#e6d2fa","accent":"#8653bb","label":"#6f419b","light":"#d3a4ff"},
+ {"name":"玉米","ink":"#494223","paper":"#fffbe2","soft":"#ffedaa","accent":"#86701e","label":"#725614","light":"#ffe673"},
+ {"name":"草莓","ink":"#572638","paper":"#fff2f5","soft":"#ffd4df","accent":"#d33660","label":"#a12950","light":"#ff91ae"},
+ {"name":"橙子","ink":"#57331a","paper":"#fff6e5","soft":"#ffdfac","accent":"#c55d08","label":"#904200","light":"#ffb153"},
+ {"name":"蓝莓","ink":"#283560","paper":"#f0f5ff","soft":"#d3e1ff","accent":"#5067c9","label":"#354fa6","light":"#9ebaff"},
+ {"name":"西瓜","ink":"#20473b","paper":"#effbf1","soft":"#ccecd7","accent":"#d93954","label":"#236447","light":"#ff93a4"},
+ {"name":"梨","ink":"#3d4722","paper":"#f9fce6","soft":"#e3efb3","accent":"#638325","label":"#506516","light":"#d8ec70"},
+ {"name":"菠萝","ink":"#514021","paper":"#fff9db","soft":"#ffe5a0","accent":"#a6650d","label":"#79500f","light":"#ffda58"}
+]
