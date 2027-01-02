@@ -10,7 +10,7 @@
 
 ## 让 Agent 一句话安装
 
-在 **Windows x64** 上，把下面这句话复制给能访问本机文件、联网并执行终端命令的编程 Agent（例如 Codex）。
+在 **Windows** 上，把下面这句话复制给能访问本机文件、联网并执行终端命令的编程 Agent（例如 Codex）。
 
 ```text
 请按 https://github.com/biniiiiiiiiiii/pomodoro-technique-widget 的 README，在我的 Windows 电脑上检查依赖、编译安装番茄伙伴，创建桌面快捷方式并启动验证。
