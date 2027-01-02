@@ -1,6 +1,6 @@
 # 使用指南
 
-启动 hybrid/Buddy.exe，保留同目录的 Settings.exe、WebView2Loader.dll 和 icon.ico。构建步骤见 [README](../README.md)。
+[下载 Windows x64 免安装版](https://github.com/biniiiiiiiiiii/pomodoro-technique-widget/releases/latest/download/Tomato-Buddy-Windows-x64.zip)，完整解压后运行 `TomatoBuddy/Buddy.exe`。请保留同目录的 `Settings.exe`、`WebView2Loader.dll` 和 `icon.ico`。自行构建的程序位于 `hybrid/`，构建步骤见 [README](../README.md#从源码运行)。
 
 - 单击系统托盘的番茄图标隐藏或恢复小组件。找不到图标时可展开任务栏的隐藏图标，也可重新运行 Buddy.exe 找回已隐藏的窗口。重复启动会唤回已有实例。
 - 右键托盘图标或组件可选择「隐藏小组件」「显示小组件」、暂停或继续计时、调整设置及退出。隐藏期间继续计时，悬停托盘图标可查看状态与剩余时间。退出程序后再次启动时默认显示。

@@ -2,6 +2,10 @@
 
 一款常驻 Windows 桌面的像素番茄钟。开始专注，伙伴戴上耳机。到了休息时间，它裹上小毯子，等你一起放松。
 
+**[⬇ 下载 Windows x64 免安装版](https://github.com/biniiiiiiiiiii/pomodoro-technique-widget/releases/latest/download/Tomato-Buddy-Windows-x64.zip) · [最新版说明](https://github.com/biniiiiiiiiiii/pomodoro-technique-widget/releases/latest) · [SHA-256 校验文件](https://github.com/biniiiiiiiiiii/pomodoro-technique-widget/releases/latest/download/Tomato-Buddy-Windows-x64.zip.sha256)**
+
+完整解压 ZIP，打开 `TomatoBuddy` 文件夹，双击 **`Buddy.exe`** 即可使用。请保留同目录的其他文件。
+
 **[一句话安装](#让-agent-一句话安装) · [运行截图](#运行截图) · [从源码运行](#从源码运行) · [使用指南](docs/usage.md) · [参与开发](CONTRIBUTING.md) · [MIT](LICENSE)**
 
 | 伙伴模式 · 番茄 | 胶囊模式 · 蓝莓 | 极简模式 · 西兰花 |
@@ -13,10 +17,12 @@
 在 **Windows** 上，把下面这句话复制给能访问本机文件、联网并执行终端命令的编程 Agent（例如 Codex）。
 
 ```text
-请按 https://github.com/biniiiiiiiiiii/pomodoro-technique-widget 的 README，在我的 Windows 电脑上检查依赖、编译安装番茄伙伴，创建桌面快捷方式并启动验证。
+请从 https://github.com/biniiiiiiiiiii/pomodoro-technique-widget/releases/latest 下载番茄伙伴最新版 Tomato-Buddy-Windows-x64.zip 和同名 .sha256 文件，核对 SHA-256 一致后解压到当前用户的应用目录，为 Buddy.exe 创建桌面快捷方式并启动验证，不要下载源码或编译。
 ```
 
-Agent 会在本机构建应用，首次安装可能需要下载开发工具。遇到系统权限提示时，请先核对安装内容。已有开发环境的用户也可以[手动构建](#从源码运行)。
+免安装版适用于 Windows x64，无需 Node.js、Rust 或其他编译工具。若设置窗口无法打开，请检查 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
+
+**更新已有版本**时，先从托盘退出旧版，再解压并替换程序文件。偏好设置保存在 `%LOCALAPPDATA%\TomatoBuddy`。
 
 **想顺便选个角色？** 可以在提示词末尾加一句「启动后帮我选蓝莓，切到胶囊模式，设置为专注 25 分钟、短休 5 分钟并保存」。这一步需要 Agent 支持桌面操作。
 
@@ -48,6 +54,8 @@ Agent 会在本机构建应用，首次安装可能需要下载开发工具。�
 程序会记住角色、位置、大小和设置。**退出程序会结束本次计时**，临时收起请用托盘隐藏。
 
 ## 从源码运行
+
+以下步骤供开发者使用。只想使用番茄钟，可以直接[下载免安装版](https://github.com/biniiiiiiiiiii/pomodoro-technique-widget/releases/latest/download/Tomato-Buddy-Windows-x64.zip)。
 
 当前桌面版面向 **Windows x64**。macOS 和 Linux 的原生窗口与系统集成尚未实现。只想试试角色动画，可以下载源码后直接用浏览器打开 [design/produce.html](design/produce.html)，无需安装 Rust。
 
