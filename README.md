@@ -2,9 +2,37 @@
 
 一款常驻 Windows 桌面的像素番茄钟。开始专注，伙伴戴上耳机。到了休息时间，它裹上小毯子，等你一起放松。
 
-**[从源码运行](#从源码运行) · [使用指南](docs/usage.md) · [查看全部动作](design/produce-states.png) · [参与开发](CONTRIBUTING.md) · [MIT](LICENSE)**
+**[一句话安装](#让-agent-一句话安装) · [运行截图](#运行截图) · [从源码运行](#从源码运行) · [使用指南](docs/usage.md) · [参与开发](CONTRIBUTING.md) · [MIT](LICENSE)**
 
-![番茄、胡萝卜、西兰花等 12 款果蔬伙伴，以及专注、暂停和休息时的像素表情](design/produce.png)
+| 伙伴模式 · 番茄 | 胶囊模式 · 蓝莓 | 极简模式 · 西兰花 |
+| :---: | :---: | :---: |
+| ![番茄戴着耳机专注，底部展开快捷工具条](docs/screenshots/focus.jpg) | ![蓝莓头像和倒计时并排显示在胶囊内](docs/screenshots/capsule.jpg) | ![极简模式只显示剩余时间和暂停键](docs/screenshots/minimal.jpg) |
+
+## 让 Agent 一句话安装
+
+在 **Windows x64** 上，把下面这句话复制给能访问本机文件、联网并执行终端命令的编程 Agent（例如 Codex）。
+
+```text
+请按 https://github.com/biniiiiiiiiiii/pomodoro-technique-widget 的 README，在我的 Windows 电脑上检查依赖、编译安装番茄伙伴，创建桌面快捷方式并启动验证。
+```
+
+Agent 会在本机构建应用，首次安装可能需要下载开发工具。遇到系统权限提示时，请先核对安装内容。已有开发环境的用户也可以[手动构建](#从源码运行)。
+
+**想顺便选个角色？** 可以在提示词末尾加一句「启动后帮我选蓝莓，切到胶囊模式，设置为专注 25 分钟、短休 5 分钟并保存」。这一步需要 Agent 支持桌面操作。
+
+## 运行截图
+
+以下画面来自 Windows 发布版。小组件在白色背景上以 150% 显示，实际使用时窗口背景透明。点击图片可以查看原图。
+
+| 待机 · 准备开始 | 暂停 · 捧杯歇一会儿 | 短休 · 盖上小毯子 |
+| :---: | :---: | :---: |
+| ![待机时默认专注时长为 25 分钟](docs/screenshots/ready.jpg) | ![暂停时保留当前进度](docs/screenshots/paused.jpg) | ![短休息时按钮变绿，工具条可切回专注](docs/screenshots/break.jpg) |
+
+打开**设置**，可以修改计时安排、实时预览角色主题，也可以单独关闭提示音，保留系统通知。
+
+| 时间设置 | 外观设置 | 提醒设置 |
+| :---: | :---: | :---: |
+| ![专注、短休、长休时长和长休间隔](docs/screenshots/time.jpg) | ![12 款角色、展示模式、缩放和工具条位置](docs/screenshots/appearance.jpg) | ![分别控制专注和休息结束时的系统通知与声音](docs/screenshots/reminders.jpg) |
 
 ## 选一位伙伴，开始第一轮
 
@@ -47,6 +75,10 @@ pnpm install --frozen-lockfile
 早期伙伴版的一次 Windows x64 测试中，约 60 秒专注计时的平均私有驻留内存为 **6.98 MB**。这个数字不包含共享内存，也不代表打开设置时的开销。详见[测试条件、原始数据和复测方法](benchmarks/README.md)。
 
 ## 一起做下一个伙伴
+
+![番茄、胡萝卜、西兰花等 12 款果蔬伙伴，以及专注、暂停和休息时的像素表情](design/produce.png)
+
+[查看 12 款伙伴的全部动作](design/produce-states.png)
 
 想先试一个很小的改动？在 [design/produce.js](design/produce.js) 里找到草莓，调整一颗籽的位置，刷新本地的 `design/produce.html`，就能检查它戴耳机、捧杯子、盖毯子时的样子。
 
